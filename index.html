@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dubai Poker — Premium Landing</title>
+  <meta name="description" content="Dubai poker. Real players. Premium poker landing with Telegram CTA." />
+
+  <!-- Facebook Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '1596345781609399');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1596345781609399&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Facebook Pixel Code -->
+
+  <style>
+    :root {
+      --bg: #070707;
+      --bg-soft: #0f0f10;
+      --card: rgba(17, 17, 18, 0.72);
+      --line: rgba(255, 215, 140, 0.18);
+      --line-strong: rgba(255, 215, 140, 0.32);
+      --text: #f5efe5;
+      --muted: #b9ab96;
+      --gold-1: #f4d08a;
+      --gold-2: #d6a74e;
+      --gold-3: #8f692b;
+      --green-1: #0f2b23;
+      --green-2: #153a2f;
+      --telegram: #229ED9;
+      --shadow: 0 30px 80px rgba(0,0,0,.55);
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(212, 167, 78, 0.12), transparent 28%),
+        radial-gradient(circle at 85% 25%, rgba(21, 58, 47, 0.32), transparent 30%),
+        radial-gradient(circle at 50% 85%, rgba(212, 167, 78, 0.08), transparent 26%),
+        linear-gradient(180deg, #060606 0%, #0a0a0b 45%, #060606 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(60px);
+      opacity: .42;
+    }
+
+    body::before {
+      width: 420px;
+      height: 420px;
+      left: -80px;
+      top: -40px;
+      background: radial-gradient(circle, rgba(212,167,78,.22), transparent 68%);
+    }
+
+    body::after {
+      width: 520px;
+      height: 520px;
+      right: -140px;
+      bottom: -120px;
+      background: radial-gradient(circle, rgba(18,58,47,.28), transparent 68%);
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 3px 3px, 3px 3px;
+      mix-blend-mode: soft-light;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+
+    .hero {
+      width: min(100%, var(--container));
+      min-height: calc(100vh - 64px);
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.03), rgba(255,255,255,.01)),
+        radial-gradient(circle at 75% 30%, rgba(244, 208, 138, 0.07), transparent 20%),
+        radial-gradient(circle at 22% 72%, rgba(21, 58, 47, 0.36), transparent 22%),
+        linear-gradient(180deg, rgba(10, 10, 10, 0.88), rgba(8, 8, 8, 0.98));
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 15%, rgba(244,208,138,.10), transparent 16%),
+        radial-gradient(circle at 84% 48%, rgba(244,208,138,.08), transparent 18%),
+        linear-gradient(110deg, rgba(255,255,255,.025), transparent 34%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(145deg, rgba(255,220,160,.28), rgba(255,220,160,.06), rgba(255,220,160,.18));
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: .55;
+    }
+
+    .left,
+    .right {
+      position: relative;
+      padding: 54px;
+    }
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 26px;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color: var(--gold-1);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+      box-shadow: 0 0 18px rgba(244,208,138,.6);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(44px, 7vw, 88px);
+      line-height: .95;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      max-width: 760px;
+      text-wrap: balance;
+    }
+
+    .gold {
+      display: inline-block;
+      background: linear-gradient(180deg, #f8e4b8 0%, #f0c977 30%, #c58b35 65%, #f3d08e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow:
+        0 1px 0 rgba(255,255,255,.08),
+        0 10px 30px rgba(197,139,53,.12);
+    }
+
+    .subtitle {
+      max-width: 610px;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 760px;
+    }
+
+    .feature {
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.06);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.018));
+      backdrop-filter: blur(14px);
+      min-height: 118px;
+    }
+
+    .feature .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      color: #111;
+      font-size: 18px;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+      box-shadow: 0 12px 22px rgba(212,167,78,.20);
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .feature span {
+      display: block;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 62px;
+      padding: 0 28px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid rgba(244,208,138,.55);
+      outline-offset: 4px;
+    }
+
+    .btn-primary {
+      color: #f8f5ee;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        linear-gradient(180deg, #161616, #0c0c0d);
+      box-shadow:
+        0 16px 40px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(180deg, rgba(248,228,184,.65), rgba(197,139,53,.45));
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: .92;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 22px 46px rgba(0,0,0,.52),
+        0 0 0 1px rgba(244,208,138,.10),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+
+    .trust {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+      box-shadow: 0 0 14px rgba(244,208,138,.55);
+      display: inline-block;
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .visual {
+      position: relative;
+      width: min(100%, 520px);
+      aspect-ratio: 0.95;
+      display: grid;
+      place-items: center;
+      perspective: 1400px;
+      transition: transform .18s ease-out;
+    }
+
+    .halo {
+      position: absolute;
+      width: 82%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(244,208,138,.18), rgba(244,208,138,.05) 40%, transparent 68%);
+      filter: blur(18px);
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    .table {
+      position: absolute;
+      width: 88%;
+      height: 58%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #174838 0%, #11362c 50%, #0b231d 100%);
+      border: 10px solid #3b2b18;
+      box-shadow:
+        inset 0 0 0 2px rgba(255,230,180,.06),
+        inset 0 14px 40px rgba(255,255,255,.02),
+        0 24px 60px rgba(0,0,0,.55);
+      transform: rotateX(62deg) translateY(22px);
+    }
+
+    .table::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: inherit;
+      border: 1px solid rgba(255,228,170,.12);
+      pointer-events: none;
+    }
+
+    .chip-stack {
+      position: absolute;
+      bottom: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 18px;
+      align-items: flex-end;
+      z-index: 2;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 4px;
+      filter: drop-shadow(0 18px 18px rgba(0,0,0,.38));
+    }
+
+    .chip {
+      width: 76px;
+      height: 14px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,.22), transparent 48%),
+        linear-gradient(180deg, #fae2af 0%, #d2a24d 35%, #8f6526 100%);
+      border: 1px solid rgba(255,245,225,.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chip::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,.0) 0 8px,
+          rgba(255,255,255,.14) 8px 12px,
+          rgba(255,255,255,.0) 12px 20px
+        );
+      mix-blend-mode: soft-light;
+    }
+
+    .stack.tall .chip:nth-child(odd),
+    .stack.medium .chip:nth-child(2n) {
+      filter: brightness(.95);
+    }
+
+    .cards {
+      position: absolute;
+      top: 24%;
+      right: 11%;
+      z-index: 3;
+      transform: rotate(-10deg);
+    }
+
+    .card {
+      position: absolute;
+      width: 126px;
+      height: 176px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.96), rgba(248,246,241,.98));
+      box-shadow:
+        0 24px 40px rgba(0,0,0,.38),
+        inset 0 0 0 1px rgba(0,0,0,.05);
+      color: #111;
+      padding: 16px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .card.back {
+      transform: translate(-22px, 14px) rotate(-8deg);
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255,255,255,.12), transparent 22%),
+        linear-gradient(180deg, #181818, #0f0f10);
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--gold-1);
+      display: grid;
+      place-items: center;
+    }
+
+    .card.front {
+      transform: rotate(7deg);
+    }
+
+    .corner {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: .9;
+    }
+
+    .suit {
+      display: block;
+      font-size: 22px;
+      margin-top: 6px;
+    }
+
+    .center-suit {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 54px;
+      opacity: .9;
+    }
+
+    .floating-badge {
+      position: absolute;
+      left: 4%;
+      top: 13%;
+      z-index: 3;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(10, 10, 11, .62);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 28px rgba(0,0,0,.28);
+      min-width: 180px;
+    }
+
+    .floating-badge .small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .floating-badge strong {
+      font-size: 19px;
+      color: var(--gold-1);
+      letter-spacing: -.02em;
+    }
+
+    .telegram-pill {
+      position: absolute;
+      right: 4%;
+      bottom: 12%;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: rgba(8, 16, 20, .82);
+      border: 1px solid rgba(34, 158, 217, .26);
+      color: #d7eef9;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 34px rgba(0,0,0,.30);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .telegram-pill .tg-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #36b7f1, #1f8dc0);
+      color: white;
+      box-shadow: 0 10px 22px rgba(34,158,217,.22);
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: .78; }
+      50% { transform: scale(1.05); opacity: .98; }
+    }
+
+    @media (max-width: 1120px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .right {
+        min-height: 540px;
+        padding-top: 0;
+      }
+
+      .left {
+        padding-bottom: 12px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 16px;
+      }
+
+      .hero {
+        min-height: auto;
+        border-radius: 28px;
+      }
+
+      .left, .right {
+        padding: 28px 22px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .right {
+        min-height: 420px;
+      }
+
+      .visual {
+        width: 100%;
+        max-width: 420px;
+      }
+
+      .chip {
+        width: 58px;
+        height: 12px;
+      }
+
+      .card {
+        width: 100px;
+        height: 144px;
+        padding: 12px;
+      }
+
+      .center-suit {
+        font-size: 42px;
+      }
+
+      .floating-badge {
+        left: 2%;
+        top: 9%;
+        min-width: 150px;
+      }
+
+      .telegram-pill {
+        right: 2%;
+        bottom: 8%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="left">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Premium poker experience
+        </div>
+
+        <h1>
+          <span class="gold">Dubai poker.</span><br />
+          Real players.
+        </h1>
+
+        <p class="subtitle">
+          Your poker table in Dubai is already waiting. A live atmosphere, strong opponents,
+          and a premium gaming feel — all attention leads to one decision: take your seat at the table.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="icon">♠</div>
+            <strong>Real players</strong>
+            <span>Dynamic tables, live competition, and a stronger poker experience.</span>
+          </div>
+          <div class="feature">
+            <div class="icon">◆</div>
+            <strong>Premium atmosphere</strong>
+            <span>Dark, elegant, and high-end visual presentation.</span>
+          </div>
+          <div class="feature">
+            <div class="icon">↗</div>
+            <strong>One-click access</strong>
+            <span>Fast access via Telegram and a simple start.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary js-telegram-btn" href="https://t.me/+lCDrdL-aNkllODc6" target="_blank" rel="noopener noreferrer">
+            <span>Start on Telegram</span>
+            <span>→</span>
+          </a>
+
+          <a class="btn btn-ghost js-telegram-btn" href="https://t.me/+lCDrdL-aNkllODc6" target="_blank" rel="noopener noreferrer">
+            <span>Join the table</span>
+          </a>
+        </div>
+
+        <div class="trust" aria-label="trust indicators">
+          <span><i></i> Premium visual style</span>
+          <span><i></i> Fast Telegram access</span>
+          <span><i></i> One-screen conversion flow</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="visual" id="visual">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="table" aria-hidden="true"></div>
+
+          <div class="floating-badge">
+            <span class="small">Dubai high-stakes mood</span>
+            <strong>Dubai Poker Room</strong>
+          </div>
+
+          <div class="cards" aria-hidden="true">
+            <div class="card back">♠</div>
+            <div class="card front">
+              <div class="corner">
+                A
+                <span class="suit">♠</span>
+              </div>
+              <div class="center-suit">♠</div>
+            </div>
+          </div>
+
+          <div class="chip-stack" aria-hidden="true">
+            <div class="stack medium">
+              <span class="chip"></span><span class="chip"></span><span class="chip"></span>
+              <span class="chip"></span><span class="chip"></span><span class="chip"></span>
+            </div>
+            <div class="stack tall">
+              <span class="chip"></span><span class="chip"></span><span class="chip"></span>
+              <span class="chip"></span><span class="chip"></span><span class="chip"></span>
+              <span class="chip"></span><span class="chip"></span><span class="chip"></span>
+            </div>
+            <div class="stack medium">
+              <span class="chip"></span><span class="chip"></span><span class="chip"></span>
+              <span class="chip"></span><span class="chip"></span><span class="chip"></span>
+              <span class="chip"></span>
+            </div>
+          </div>
+
+          <div class="telegram-pill">
+            <span class="tg-icon">✈</span>
+            <span>Open in Telegram</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const visual = document.getElementById('visual');
+
+    function handleMove(e) {
+      const rect = visual.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+
+      const rotateY = (x - 0.5) * 10;
+      const rotateX = (0.5 - y) * 8;
+
+      visual.style.transform =
+        `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(0)`;
+    }
+
+    function resetMove() {
+      visual.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0)';
+    }
+
+    if (window.matchMedia('(hover: hover)').matches) {
+      visual.addEventListener('mousemove', handleMove);
+      visual.addEventListener('mouseleave', resetMove);
+    }
+
+    document.querySelectorAll('.js-telegram-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
